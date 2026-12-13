@@ -12,6 +12,30 @@ QRTL (Quant Research & Trading Lab) is a Python-based project designed to provid
 
 The initial development focuses on building reliable market-data infrastructure before adding higher-level research capabilities. The architecture separates data providers, normalization and validation, business services, repositories, and database persistence so that individual components can evolve independently.
 
+
+
+## Product vision — planned end-state concept
+
+The following mockup illustrates the broader product experience QRTL is intended to grow toward. It is a **conceptual product vision**, not a screenshot of currently implemented functionality. Market indicators, live feeds, strategy execution, backtesting metrics, portfolio analytics, and dashboard interactions shown here are illustrative and remain subject to future implementation and data-provider availability.
+
+![QRTL complete product concept dashboard](docs/images/qrtl-product-concept.png)
+
+## Architecture and data flow
+
+### Backend architecture
+
+![QRTL current backend architecture](docs/images/architecture.png)
+
+### Market-data pipeline
+
+![QRTL market-data pipeline](docs/images/market-data-pipeline.png)
+
+### Database conceptual model
+
+![QRTL database conceptual model](docs/images/database-schema.png)
+
+> The database graphic is a conceptual relationship view, not a column-level ERD. Refer to the SQLAlchemy models and Alembic migrations for the exact schema.
+
 ## Current capabilities
 
 ### Milestone 001 — Market Data Foundation
