@@ -25,12 +25,6 @@ class InstrumentType(str, Enum):
 class InstrumentKey:
     """
     Provider-independent identity of a financial instrument.
-
-    Example:
-        InstrumentKey(
-            symbol="RELIANCE",
-            exchange=Exchange.NSE
-        )
     """
 
     symbol: str
@@ -38,10 +32,33 @@ class InstrumentKey:
     instrument_type: InstrumentType = InstrumentType.EQUITY
 
     def __post_init__(self):
+        if not isinstance(self.symbol, str):
+            raise TypeError("Instrument symbol must be a string")
+
         normalized_symbol = self.symbol.strip().upper()
 
         if not normalized_symbol:
             raise ValueError("Instrument symbol cannot be empty")
+
+        if len(normalized_symbol) > 32:
+            raise ValueError(
+                "Instrument symbol cannot exceed 32 characters"
+            )
+
+        if any(char.isspace() for char in normalized_symbol):
+            raise ValueError(
+                "Instrument symbol cannot contain whitespace"
+            )
+
+        if not isinstance(self.exchange, Exchange):
+            raise TypeError(
+                "Exchange must be an Exchange enum member"
+            )
+
+        if not isinstance(self.instrument_type, InstrumentType):
+            raise TypeError(
+                "Instrument type must be an InstrumentType enum member"
+            )
 
         object.__setattr__(self, "symbol", normalized_symbol)
 

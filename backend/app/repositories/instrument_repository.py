@@ -1,3 +1,4 @@
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -26,6 +27,16 @@ class InstrumentRepository:
 
         return self.db.scalar(statement)
 
+    def get_by_id(
+        self,
+        instrument_id: int,
+    ) -> Instrument | None:
+        statement = select(Instrument).where(
+            Instrument.id == instrument_id
+        )
+
+        return self.db.scalar(statement)
+
     def get_or_create(
         self,
         instrument_key: InstrumentKey,
@@ -42,6 +53,50 @@ class InstrumentRepository:
         )
 
         self.db.add(instrument)
+        self.db.flush()
+
+        return instrument
+
+    def update_metadata(
+        self,
+        instrument_id: int,
+        name: str | None = None,
+        isin: str | None = None,
+    ) -> Instrument | None:
+        instrument = self.get_by_id(instrument_id)
+
+        if instrument is None:
+            return None
+
+        if name is not None:
+            instrument.name = name
+
+        if isin is not None:
+            instrument.isin = isin
+
+        self.db.flush()
+
+        return instrument
+
+    def update_status(
+        self,
+        instrument_id: int,
+        status: str,
+    ) -> Instrument | None:
+        instrument = self.get_by_id(instrument_id)
+
+        if instrument is None:
+            return None
+
+        normalized_status = status.strip().upper()
+
+        if normalized_status not in ("ACTIVE", "INACTIVE"):
+            raise ValueError(
+                "Status must be either 'ACTIVE' or 'INACTIVE'"
+            )
+
+        instrument.status = normalized_status
+
         self.db.flush()
 
         return instrument
